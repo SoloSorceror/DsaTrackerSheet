@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyc
+
+# Utility scripts (not needed for deployment)
+check_depth.py
+count.py
+parse_bookmarks.py
+parse_bookmarks_regex.py
+
+# Duplicate data file
+data_new.js
+
+# Old HTML
+DSA_sheet.html
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini

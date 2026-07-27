@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSA Learning Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2>DSA Tracker</h2>
+                <button class="mobile-close" id="mobile-close">×</button>
+            </div>
+            
+            <div class="sidebar-progress">
+                <div class="progress-text">
+                    <span>Overall Progress</span>
+                    <span id="overall-percentage">0%</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar-fill" id="overall-progress-fill" style="width: 0%"></div>
+                </div>
+                <div class="progress-stats" id="overall-stats">0 / 0 Solved</div>
+            </div>
+
+            <nav class="sidebar-nav" id="sidebar-nav">
+                <!-- Topics will be dynamically injected here -->
+            </nav>
+            
+            <div class="sidebar-footer">
+                <button id="export-btn" class="icon-btn" title="Export Data">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                </button>
+                <button id="import-btn" class="icon-btn" title="Import Data">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                </button>
+                <input type="file" id="import-file" accept=".json" style="display: none;">
+                <button id="reset-btn" class="icon-btn danger" title="Reset All">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="main-header">
+                <button class="mobile-open" id="mobile-open">☰</button>
+                <div class="search-container">
+                    <input type="text" id="search-input" placeholder="Search problems or topics...">
+                    <span class="search-icon">🔍</span>
+                </div>
+                <div class="filter-container">
+                    <select id="status-filter">
+                        <option value="all">All Problems</option>
+                        <option value="solved">Solved</option>
+                        <option value="in-progress">In Progress</option>
+                        <option value="revisit">Revisit</option>
+                        <option value="not-started">Not Started</option>
+                    </select>
+                </div>
+            </header>
+
+            <div class="content-body" id="content-body">
+                <!-- Sections and problems will be dynamically injected here -->
+            </div>
+        </main>
+
+        <!-- Notes Drawer (Slide-out Panel) -->
+        <div class="notes-drawer-overlay" id="notes-overlay"></div>
+        <div class="notes-drawer" id="notes-drawer">
+            <div class="notes-header">
+                <h3 id="notes-problem-title">Problem Name</h3>
+                <button class="close-notes" id="close-notes">×</button>
+            </div>
+            <div class="notes-body">
+                <div class="status-selector">
+                    <label>Status:</label>
+                    <select id="notes-status-select">
+                        <option value="not-started">Not Started</option>
+                        <option value="in-progress">In Progress</option>
+                        <option value="revisit">Revisit</option>
+                        <option value="solved">Solved</option>
+                    </select>
+                </div>
+                <div class="difficulty-selector">
+                    <label>Difficulty:</label>
+                    <div class="difficulty-tags">
+                        <button class="tag diff-easy" data-diff="easy">Easy</button>
+                        <button class="tag diff-medium" data-diff="medium">Medium</button>
+                        <button class="tag diff-hard" data-diff="hard">Hard</button>
+                    </div>
+                </div>
+                <div class="notes-editor">
+                    <label for="notes-textarea">My Notes:</label>
+                    <textarea id="notes-textarea" placeholder="Write your approach, hints, or learnings here..."></textarea>
+                </div>
+            </div>
+            <div class="notes-footer">
+                <span class="save-status" id="save-status">Auto-saved</span>
+                <button class="btn btn-primary" id="save-notes-btn">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Data (generated by python script) -->
+    <script src="data.js"></script>
+    <!-- App Logic -->
+    <script src="script.js"></script>
+</body>
+</html>
